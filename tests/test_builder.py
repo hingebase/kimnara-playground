@@ -40,12 +40,6 @@ def test_discovered_compilers() -> None:
         if sys.platform == "win32":
             for id_ in "msvc", "cmsvc":
                 assert id_ in compilers
-    _library_states(
-        compilers["nb057"],
-        svml=not sys.platform.startswith("linux"),
-    )
-    for id_ in "nb058", "nb059", "nb060":
-        _library_states(compilers[id_], svml=True)
     for id_ in "nb061", "nb062":
         _library_states(compilers[id_])
     if sys.platform != "darwin":
@@ -63,7 +57,7 @@ class _DiscoveredCompiler(pydantic.BaseModel):
     full_version: str
 
 
-def _library_states(full_version: str, *, svml: bool = False) -> None:
+def _library_states(full_version: str) -> None:
     svml_visited = [0, 0, 0, 0]
     tbb_visited = 0
     openmp_visited = 0
@@ -71,16 +65,16 @@ def _library_states(full_version: str, *, svml: bool = False) -> None:
         for line in f:
             if line.startswith("SVML State, config.USING_SVML"):
                 svml_visited[0] += 1
-                assert line.rstrip().endswith(": True" if svml else ": False")
+                assert line.rstrip().endswith(": False")
             elif line.startswith("SVML Library Loaded"):
                 svml_visited[1] += 1
-                assert line.rstrip().endswith(": True" if svml else ": False")
+                assert line.rstrip().endswith(": False")
             elif line.startswith("llvmlite Using SVML Patched LLVM"):
                 svml_visited[2] += 1
-                assert line.rstrip().endswith(": True" if svml else ": False")
+                assert line.rstrip().endswith(": False")
             elif line.startswith("SVML Operational"):
                 svml_visited[3] += 1
-                assert line.rstrip().endswith(": True" if svml else ": False")
+                assert line.rstrip().endswith(": False")
             elif line.startswith("TBB Threading Layer Available"):
                 tbb_visited += 1
                 assert line.rstrip().endswith(": True")

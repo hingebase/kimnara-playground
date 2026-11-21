@@ -37,8 +37,6 @@ cxx_compiler_version = ["2026.1"]
 
 [workspace.dependencies]
 cuda-bindings = "12.*"
-icc_rt = { channel = "numba" }
-intel-cmplr-lib-rt = "*"
 nodejs = "26.*"
 pixi = ">=0.84.1"
 pyrefly = ">=1.4.1"
@@ -54,10 +52,6 @@ clang = ["clang"]
 gcc = ["gcc"]
 intel = ["intel"]
 msvc = ["msvc"]
-nb057 = ["kimnara-py311", "numba", "nb057", "pyomp"]
-nb058 = ["kimnara-py311", "numba", "nb058", "pyomp", "svml"]
-nb059 = ["kimnara", "numba", "nb059", "pyomp", "svml"]
-nb060 = ["kimnara", "numba", "nb060", "pyomp", "svml"]
 nb061 = ["kimnara", "numba", "nb061", "pyomp"]
 nb062 = ["kimnara", "numba", "nb062", "pyomp"]
 nb063 = ["kimnara", "numba", "nb063", "pyomp"]
@@ -80,15 +74,6 @@ subdirectory = "packages/kimnara"
 [feature.kimnara.target]
 linux-64 = { dependencies = { cuda-bindings = { workspace = true } } }
 win-64 = { dependencies = { cuda-bindings = { workspace = true } } }
-
-[feature.kimnara-py311.dependencies.kimnara]
-git = "https://github.com/hingebase/kimnara"
-branch = "main"
-subdirectory = "packages/kimnara-py311"
-
-[feature.kimnara-py311.target]
-linux-64 = { dependencies = { cuda-bindings = { workspace = true } } }
-win-64 = { dependencies = { cuda-bindings = "11.*" } }
 
 [feature.builder]
 channels = ["conda-forge", "https://prefix.dev/github-releases"]
@@ -199,9 +184,6 @@ vs_win-64 = { workspace = true }
 ## Numba
 
 [feature]
-nb058.dependencies.numba = "==0.58.1"
-nb059.dependencies.numba = "==0.59.1"
-nb060.dependencies.numba = "==0.60.0"
 nb061.dependencies.numba = "==0.61.2"
 nb062.dependencies.numba = "==0.62.1"
 nb063 = { dependencies.numba = "==0.63.1", platforms = ["linux-64", "win-64"] }
@@ -210,23 +192,6 @@ nb065 = { dependencies.numba = "==0.65.1", platforms = ["linux-64", "win-64"] }
 nb066 = { dependencies.numba = "==0.66.0", platforms = ["linux-64", "win-64"] }
 nb067 = { dependencies.numba = "==0.67.0", platforms = ["linux-64", "win-64"] }
 nb068 = { dependencies.numba = "0.68.*", platforms = ["linux-64", "win-64"] }
-
-[feature.nb057]
-channels = ["conda-forge", "numba", "https://software.repos.intel.com/python/conda"]
-
-[feature.nb057.target.linux-64.dependencies]
-numba = { version = "==0.57.1", channel = "conda-forge" }
-
-[feature.nb057.target.osx-64.dependencies]
-icc_rt = { workspace = true }
-llvmlite = { channel = "numba" }
-numba = { version = "==0.57.1", channel = "numba" }
-
-[feature.nb057.target.win-64.dependencies]
-intel-cmplr-lib-rt = { workspace = true }
-llvmlite = { channel = "numba" }
-numba = { version = "==0.57.1", channel = "numba" }
-tbb = { channel = "https://software.repos.intel.com/python/conda" }
 
 [feature.numba.dependencies]
 kimnara-playground-runner = { path = "packages/kimnara-playground-runner" }
@@ -238,11 +203,3 @@ channels = ["Python-for-HPC"]
 
 [feature.pyomp.target.linux-64.dependencies]
 pyomp = { version = ">=0.3.2", channel = "Python-for-HPC" }
-
-[feature.svml]
-channels = ["conda-forge", "numba"]
-
-[feature.svml.target]
-linux-64 = { dependencies = { intel-cmplr-lib-rt = { workspace = true } } }
-osx-64 = { dependencies = { icc_rt = { workspace = true } } }
-win-64 = { dependencies = { intel-cmplr-lib-rt = { workspace = true } } }
