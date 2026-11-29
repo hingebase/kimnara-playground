@@ -3,7 +3,8 @@
 
 [workspace]
 name = "kimnara-playground"
-channels = ["conda-forge"]
+channels = ["conda-forge", "https://prefix.dev/github-releases"]
+channel-priority = "flexible"
 platforms = [
     "linux-64",
     { platform = "osx-64", macos = "10.15" },
@@ -14,6 +15,7 @@ requires-pixi = ">=0.84.1"
 
 [workspace.build-variants]
 microarch_level = ["1"]
+python = ["3.12"]
 
 [workspace.target.linux-64.build-variants]
 c_compiler = ["gcc"]
@@ -38,11 +40,7 @@ cxx_compiler_version = ["2026.1"]
 [workspace.dependencies]
 cuda-bindings = "12.*"
 nodejs = "26.*"
-pixi = ">=0.84.1"
 pyrefly = ">=1.4.1"
-ruff = ">=0.17.4"
-tombi = ">=1.10.0"
-ty = ">=0.0.99"
 vs_win-64 = ">=2026.1.0"
 
 [environments]
@@ -75,38 +73,25 @@ subdirectory = "packages/kimnara"
 linux-64 = { dependencies = { cuda-bindings = { workspace = true } } }
 win-64 = { dependencies = { cuda-bindings = { workspace = true } } }
 
-[feature.builder]
-channels = ["conda-forge", "https://prefix.dev/github-releases"]
-
 [feature.builder.dependencies]
 basedpyright = ">=1.40.2"
 kimnara-playground-builder = { path = "packages/kimnara-playground-builder" }
+pixi = ">=0.84.1"
 pydantic = ">=2.12.4"
 pytest = ">=9.2.0"
+ruff = ">=0.17.3"
+tombi = ">=1.10.0"
+ty = ">=0.0.99"
 
 [feature.builder.target.linux-64.dependencies]
-pixi = { workspace = true }
 pyrefly = { workspace = true }
-ruff = { workspace = true }
-tombi = { workspace = true }
-ty = { workspace = true }
-
-[feature.builder.target.osx-64.dependencies]
-pixi = { version = ">=0.84.1", channel = "https://prefix.dev/github-releases" }
-ruff = { version = ">=0.17.3", channel = "https://prefix.dev/github-releases" }
-tombi = { version = ">=1.10.0", channel = "https://prefix.dev/github-releases" }
-ty = { version = ">=0.0.99", channel = "https://prefix.dev/github-releases" }
 
 [feature.builder.target.win-64.dependencies]
 m2-coreutils = "*"
 m2-findutils = "*"
 m2-sed = "*"
 m2-which = "*"
-pixi = { workspace = true }
 pyrefly = { workspace = true }
-ruff = { workspace = true }
-tombi = { workspace = true }
-ty = { workspace = true }
 
 [feature.builder.tasks.test]
 cmd = "pytest -Werror"
@@ -202,4 +187,4 @@ psutil = "*"
 channels = ["Python-for-HPC"]
 
 [feature.pyomp.target.linux-64.dependencies]
-pyomp = { version = ">=0.3.2", channel = "Python-for-HPC" }
+pyomp = ">=0.3.2"
