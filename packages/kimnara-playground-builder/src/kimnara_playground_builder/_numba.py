@@ -34,7 +34,7 @@ def local_properties(
     if not hasattr(rattler.exceptions, "ParseCondaLockError"):
         try:
             rattler.LockFile.from_path(Path(os.devnull))
-        except Exception as e:  # ruff: ignore[blind-except]
+        except Exception as e:  # ruff: ignore[catch-exception-or-base-exception]
             rattler.exceptions.ParseCondaLockError = type(e)  # pyright: ignore[reportAttributeAccessIssue]
 
     versions = {
