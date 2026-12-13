@@ -39,6 +39,7 @@ cxx_compiler_version = ["2026.2"]
 
 [workspace.dependencies]
 cuda-bindings = "12.*"
+kimnara = { git = "https://github.com/hingebase/kimnara", branch = "main", subdirectory = "packages/kimnara" }
 nodejs = "26.*"
 pyrefly = ">=1.4.1"
 vs_win-64 = ">=2026.2.0"
@@ -50,24 +51,25 @@ clang = ["clang"]
 gcc = ["gcc"]
 intel = ["intel"]
 msvc = ["msvc"]
-nb061 = ["kimnara", "numba", "nb061", "pyomp"]
-nb062 = ["kimnara", "numba", "nb062", "pyomp"]
-nb063 = ["kimnara", "numba", "nb063", "pyomp"]
-nb064 = ["kimnara", "numba", "nb064", "pyomp"]
-nb065 = ["kimnara", "numba", "nb065", "pyomp"]
-nb066 = ["kimnara", "numba", "nb066", "pyomp"]
-nb067 = ["kimnara", "numba", "nb067", "pyomp"]
-nb068 = ["kimnara", "numba", "nb068"]
+nb061 = ["kimnara", "numba", "nb061"]
+nb062 = ["kimnara", "numba", "nb062"]
+nb063 = ["kimnara", "numba", "nb063"]
+nb064 = ["kimnara", "numba", "nb064"]
+nb065 = ["kimnara", "numba", "nb065"]
+nb066 = ["kimnara", "numba", "nb066"]
+nb067 = ["kimnara", "numba", "nb067"]
+nb068 = ["numba", "nb068"]
 conda = ["conda"]
 
 [feature.conda.dependencies]
 conda = ">=25.9.0"
 conda-build = "*"
 
-[feature.kimnara.dependencies.kimnara]
-git = "https://github.com/hingebase/kimnara"
-branch = "main"
-subdirectory = "packages/kimnara"
+[feature.kimnara]
+channels = ["conda-forge", "Python-for-HPC"]
+
+[feature.kimnara.dependencies]
+kimnara = { workspace = true, extras = ["pyomp"] }
 
 [feature.kimnara.target]
 linux-64 = { dependencies = { cuda-bindings = { workspace = true } } }
@@ -176,15 +178,19 @@ nb064 = { dependencies.numba = "==0.64.0", platforms = ["linux-64", "win-64"] }
 nb065 = { dependencies.numba = "==0.65.1", platforms = ["linux-64", "win-64"] }
 nb066 = { dependencies.numba = "==0.66.0", platforms = ["linux-64", "win-64"] }
 nb067 = { dependencies.numba = "==0.67.0", platforms = ["linux-64", "win-64"] }
-nb068 = { dependencies.numba = "0.68.*", platforms = ["linux-64", "win-64"] }
+
+[feature.nb068]
+platforms = ["linux-64", "win-64"]
+
+[feature.nb068.dependencies]
+kimnara = { workspace = true }
+numba = "0.68.*"
+
+[feature.nb068.target]
+linux-64 = { dependencies = { cuda-bindings = { workspace = true } } }
+win-64 = { dependencies = { cuda-bindings = { workspace = true } } }
 
 [feature.numba.dependencies]
 kimnara-playground-runner = { path = "packages/kimnara-playground-runner" }
 libblas = { build = "*_mkl" }
 psutil = "*"
-
-[feature.pyomp]
-channels = ["Python-for-HPC"]
-
-[feature.pyomp.target.linux-64.dependencies]
-pyomp = ">=0.3.2"
